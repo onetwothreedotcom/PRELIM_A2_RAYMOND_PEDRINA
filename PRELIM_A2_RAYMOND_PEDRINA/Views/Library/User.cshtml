@@ -1,0 +1,20 @@
+﻿@model IEnumerable<dynamic>
+
+@{
+    ViewData["Title"] = "User Borrowed Books";
+}
+
+<h2>Borrowed Books</h2>
+
+<a asp-controller="Library" asp-action="Index" class="btn btn-secondary mb-3">← Back to Book List</a>
+
+@foreach (var user in Model)
+{
+    <h4>@user.FullName</h4>
+    <ul>
+        @foreach (var book in user.Borrowed)
+        {
+            <li>@book.Title (Borrowed on @book.BorrowedDate)</li>
+        }
+    </ul>
+}

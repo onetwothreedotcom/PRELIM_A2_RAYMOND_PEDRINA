@@ -1,0 +1,35 @@
+﻿@model List<PRELIM_A2_RAYMOND_PEDRINA.Models.Book>
+
+@{
+    ViewData["Title"] = "Library Index";
+}
+
+<h2>All Books</h2>
+
+<a asp-controller="Library" asp-action="User" class="btn btn-primary mb-3">View Borrowed Books</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Genre</th>
+            <th>ISBN</th>
+            <th>Date Published</th>
+            <th>Available</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var book in Model)
+        {
+            <tr>
+                <td>@book.Title</td>
+                <td>@book.Author.Name</td>
+                <td>@book.Genre.Name</td>
+                <td>@book.ISBN</td>
+                <td>@book.DatePublished.ToShortDateString()</td>
+                <td>@(book.IsAvailable ? "Yes" : "No")</td>
+            </tr>
+        }
+    </tbody>
+</table>
